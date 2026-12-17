@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leonardo</title>
+  <meta name="description" content="Leonardo, master's student at Fudan University. 3D reconstruction and CAD program reconstruction.">
+  <meta property="og:title" content="Leonardo">
+  <meta property="og:description" content="Master's student at Fudan University. 3D reconstruction and CAD program reconstruction.">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://leonardochann.github.io/">
+  <meta property="og:image" content="https://leonardochann.github.io/static/images/photo.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://leonardochann.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23363636'/%3E%3Ctext x='16' y='22.5' font-family='Arial,sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='white'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text: #4a4a4a;
+      --heading: #2b2b2b;
+      --muted: #707070;
+      --link: #2079c7;
+      --rule: #e3e3e3;
+      --tint: #eef5fc;
+      --font-body: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-display: "Google Sans", "Noto Sans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      background: #fff;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    p { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+
+    .container { width: min(100% - 2.5rem, 860px); margin-inline: auto; }
+
+    /* Introduction */
+    .intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem; align-items: center; padding: 4rem 0 2.5rem; }
+    .name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--heading);
+    }
+    .name span { margin-left: 0.5rem; font-size: 0.5em; font-weight: 500; letter-spacing: 0.04em; color: var(--muted); }
+    .role { margin-top: 0.6rem; font-family: var(--font-display); font-size: 1.2rem; color: var(--heading); }
+    .bio { margin-top: 1rem; max-width: 34rem; font-size: 1.05rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.4rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1.1rem;
+      border-radius: 9999px;
+      background: #363636;
+      color: #fff;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      transition: background-color 0.15s ease;
+    }
+    .button:hover { background: #111; text-decoration: none; }
+    .button svg { width: 1em; height: 1em; fill: currentColor; flex: none; }
+    .photo { width: 190px; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--rule); border-radius: 14px; }
+
+    /* Sections */
+    .section { padding: 1.75rem 0; }
+    h2 {
+      margin: 0 0 1.1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--heading);
+    }
+    .muted { color: var(--muted); }
+
+    /* Research */
+    .paper { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+    .paper-figure { display: block; overflow: hidden; border: 1px solid var(--rule); border-radius: 10px; }
+    .paper h3 { margin: 0 0 0.35rem; font-size: 1.1rem; font-weight: 600; line-height: 1.35; color: var(--heading); }
+    .paper h3 a { color: inherit; }
+    .paper .authors { font-size: 0.95rem; }
+    .paper .authors strong { color: var(--heading); }
+    .paper .venue { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.75rem; margin-top: 0.5rem; font-size: 0.95rem; }
+    .badge { padding: 0.1rem 0.6rem; border-radius: 6px; background: var(--tint); font-weight: 600; color: #1f5f9c; }
+    .paper .summary { margin-top: 0.5rem; font-size: 0.95rem; color: var(--muted); }
+
+    /* Entries */
+    .entry + .entry { margin-top: 1.1rem; }
+    .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .entry-head strong { font-size: 1.05rem; font-weight: 600; color: var(--heading); }
+    .when { flex: none; font-size: 0.95rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+    .entry .detail { font-size: 0.95rem; color: var(--muted); }
+
+    .columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 2.5rem; }
+    .list li { position: relative; padding-left: 1rem; font-size: 0.97rem; }
+    .list li + li { margin-top: 0.3rem; }
+    .list li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 5px; height: 5px; border-radius: 50%; background: #b8b8b8; }
+
+    .footer { margin-top: 2rem; padding: 1.75rem 0 2.5rem; border-top: 1px solid var(--rule); font-size: 0.85rem; color: var(--muted); }
+
+    @media (max-width: 680px) {
+      .intro { grid-template-columns: 1fr; gap: 1.5rem; padding: 2.25rem 0 1.5rem; }
+      .photo { order: -1; width: 132px; }
+      .paper { grid-template-columns: 1fr; gap: 0.9rem; }
+      .columns { grid-template-columns: 1fr; }
+      .entry-head { flex-direction: column; gap: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="container intro">
+    <div>
+      <h1 class="name">Leonardo<span lang="zh-Hans">&#35449;&#38112;&#38125;</span></h1>
+      <p class="role">Master's student, Fudan University</p>
+      <p class="bio">I work on 3D reconstruction and CAD program reconstruction, advised by <a href="https://scholar.google.com/citations?user=DTbhX6oAAAAJ&amp;hl=en">Prof. Xiangyang Xue</a>. I am the first author of <a href="https://negecad.github.io">NeGECAD</a> (AAAI 2027). I like to build things end to end, from research models to products in daily use.</p>
+      <nav class="links" aria-label="Contact">
+        <a class="button" id="email" href="#" data-user="leonardo543216" data-domain="gmail.com">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25v-8.5C0 2.784.784 2 1.75 2ZM1.5 12.251c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V5.809L8.38 9.397a.75.75 0 0 1-.76 0L1.5 5.809v6.442Zm13-8.181v-.32a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25v.32L8 7.88Z"/></svg>
+          Email
+        </a>
+        <a class="button" href="https://www.linkedin.com/in/leonardo-fudan" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146Zm4.943 12.248V6.169H2.542v7.225h2.401Zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016Zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4Z"/></svg>
+          LinkedIn
+        </a>
+        <a class="button" href="https://github.com/Hyrsta" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+    <img class="photo" src="static/images/photo.jpg" width="480" height="600" alt="Portrait of Leonardo">
+  </header>
+
+  <main class="container">
+    <section class="section" id="research">
+      <h2>Research</h2>
+      <article class="paper">
+        <a class="paper-figure" href="https://negecad.github.io" aria-label="NeGECAD project page">
+          <img src="static/images/negecad.png" width="640" height="440" alt="NeGECAD gives a vision-language model tokens from a mesh tokenizer, and the model writes an editable CAD program.">
+        </a>
+        <div>
+          <h3><a href="https://negecad.github.io">NeGECAD: Neural Geometry Encoding for CAD Program Reconstruction of Curved Surfaces</a></h3>
+          <p class="authors"><strong>Leonardo</strong>, Zhenyang Liu, Xiaodong Ge, Qi Deng, Bin Li, Xiangyang Xue</p>
+          <p class="venue">
+            <span class="badge">AAAI 2027</span>
+            <a href="https://negecad.github.io">Project page</a>
+            <a href="https://github.com/Hyrsta/NeGECAD">Code</a>
+          </p>
+          <p class="summary">Mesh latent tokens replace the sparse point cloud: +2.6 IoU on DeepCAD and +2.9 on Fusion360.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="education">
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head"><strong>Fudan University</strong><span class="when">2025 &ndash; 2028</span></div>
+        <p>MEng in Computer Technology</p>
+        <p class="detail">Advisor: <a href="https://scholar.google.com/citations?user=DTbhX6oAAAAJ&amp;hl=en">Prof. Xiangyang Xue</a>. GPA 3.55/4.00. Shanghai Government Scholarship.</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><strong>Northwestern Polytechnical University</strong><span class="when">2021 &ndash; 2025</span></div>
+        <p>BEng in Artificial Intelligence</p>
+        <p class="detail">Advisor: <a href="https://scholar.google.com/citations?hl=en&amp;user=Pgf2wQwAAAAJ">Assoc. Prof. Le Liu</a>. GPA 3.51/4.00. Thesis on high-quality 3D reconstruction.</p>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <h2>Experience</h2>
+      <div class="entry">
+        <div class="entry-head"><strong>Full-Stack Engineer Intern, Shanghai VCEAU Technology</strong><span class="when">Jul &ndash; Oct 2026</span></div>
+        <p class="detail">Built and shipped Monezi, an AI voice bookkeeping app, on the <a href="https://apps.apple.com/app/id6790349562">App Store</a> and <a href="https://play.google.com/store/apps/details?id=com.hyrsta.shengji">Google Play</a>.</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><strong>Sole Developer, Full-Stack ERP System</strong><span class="when">Feb 2026 &ndash; Present</span></div>
+        <p class="detail">An ERP for a trading company, live at <a href="https://feroxa.me/">feroxa.me</a>. One entry generates invoices, receipts and tax files.</p>
+      </div>
+    </section>
+
+    <div class="columns">
+      <section class="section" id="honors">
+        <h2>Honors</h2>
+        <ul class="list">
+          <li>Shanghai Government Scholarship (full scholarship)</li>
+          <li>Outstanding Graduate 2025, top 4% of international students</li>
+          <li>Top 100 Outstanding Undergraduate Theses</li>
+          <li>Shaanxi "San Qin" Special Scholarship</li>
+          <li>"NPU President" Scholarship</li>
+        </ul>
+      </section>
+      <div>
+        <section class="section" id="leadership">
+          <h2>Leadership</h2>
+          <ul class="list">
+            <li>Vice President, Fudan Indonesian Student Organization</li>
+            <li>Vice President, Indonesian Alumni Association, NPU</li>
+            <li>President, Chess Club, NPU</li>
+            <li>Student Ambassador, NPU</li>
+          </ul>
+        </section>
+        <section class="section" id="languages">
+          <h2>Languages</h2>
+          <ul class="list">
+            <li>English: IELTS 7.5</li>
+            <li>Chinese: HSK 6</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    <p>&copy; 2026 Leonardo</p>
+  </footer>
+
+  <script>
+    (function () {
+      var link = document.getElementById('email');
+      link.href = 'mailto:' + link.dataset.user + '@' + link.dataset.domain;
+    })();
+  </script>
+
+</body>
+</html>
